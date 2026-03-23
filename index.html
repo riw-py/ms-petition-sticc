@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>ระบบแก้ผลการเรียน ม.ส</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="pg-auth">
+        <div class="auth-box">
+            <div class="auth-icon"><img src="logo.png.jpg" alt="โลโก้" style="width:80px;height:80px;object-fit:contain;border-radius:50%;" /></div>
+            <div class="auth-title">ระบบแก้ผลการเรียน ม.ส</div>
+            <div class="auth-sub">งานวัดผลและประเมินผล &middot; วิทยาลัยการอาชีพสตึก</div>
+            <!-- Role Tabs -->
+            <div class="role-tabs">
+                <button class="role-tab on" id="tab-student" data-role="student">🎓 นักเรียน / นักศึกษา</button>
+                <button class="role-tab" id="tab-teacher" data-role="teacher">👨‍🏫 คุณครู</button>
+            </div>
+            <div class="auth-err" id="auth-err"></div>
+            <label class="lbl" id="lbl-sid">รหัสนักศึกษา</label>
+            <input class="inp" id="f-sid" placeholder="เช่น 6601050001" autocomplete="off" />
+            <div class="hint" id="hint-sid">กรอกรหัสประจำตัวนักเรียน/นักศึกษา</div>
+            <label class="lbl">รหัสผ่าน</label>
+            <div class="pwd-row">
+                <input class="inp" id="f-nid" type="password" placeholder="รหัสผ่าน" />
+                <button class="show-btn" id="show-btn" type="button">แสดง</button>
+            </div>
+            <div class="hint">รหัสผ่านคือเลขบัตรประจำตัวประชาชน 13 หลัก</div>
+            <button class="auth-submit" id="login-btn">เข้าสู่ระบบ</button>
+        </div>
+    </div>
+    <div id="pg-app">
+        <div class="layout">
+            <nav class="sidebar" id="sidebar">
+                <div class="sb-top">
+                    <div class="sb-brand">
+                        <img src="logo.png.jpg" alt="โลโก้" class="sb-ico" style="width:48px;height:48px;object-fit:contain;border-radius:12px;" />
+                        <div>
+                            <div class="sb-name">ระบบแก้ ม.ส</div>
+                            <div class="sb-dept">งานวัดผลและประเมินผล</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sb-user">
+                    <div class="sb-uname" id="sb-uname"></div>
+                    <span class="sb-urole" id="sb-urole"></span>
+                </div>
+                <div class="sb-nav" id="sb-nav"></div>
+                <div class="sb-foot"><button class="logout-btn" id="logout-btn">&#128682; ออกจากระบบ</button></div>
+            </nav>
+            <div class="sb-overlay" id="sb-ov"></div>
+            <div class="main">
+                <div class="topbar">
+                    <div class="topbar-left">
+                        <button class="hbtn" id="hbtn"><span></span><span></span><span></span></button>
+                        <div class="page-title" id="page-title">ภาพรวม</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="font-size:13px;color:var(--muted);font-weight:600;">สวัสดี <b id="top-uname"
+                                style="color:var(--navy);"></b></span>
+                    </div>
+                </div>
+                <div class="content" id="content"></div>
+            </div>
+        </div>
+    </div>
+    <div class="app-version">v1.2.0 Beta (Secure)</div>
+    <div class="toast" id="toast"></div>
+    <div id="print-area"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
